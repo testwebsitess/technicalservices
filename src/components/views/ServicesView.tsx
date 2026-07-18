@@ -25,7 +25,7 @@ export default function ServicesView({ onNavigate, initialCategory = 'All' }: Se
     { id: 'AC', label: 'AC & Cooling', icon: 'Wind' },
     { id: 'Electrical', label: 'Electrical Work', icon: 'Zap' },
     { id: 'Plumbing', label: 'Plumbing', icon: 'Droplet' },
-    { id: 'Generator', label: 'Generator & UPS', icon: 'BatteryCharging' },
+    { id: 'Generator', label: 'Power & Inverters', icon: 'BatteryCharging' },
     { id: 'Appliance', label: 'Home Appliances', icon: 'Server' }
   ];
 
@@ -122,7 +122,7 @@ export default function ServicesView({ onNavigate, initialCategory = 'All' }: Se
                       </div>
                       <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/60 to-transparent p-4 flex items-end">
                         <div className="text-white font-mono text-xs font-semibold">
-                          Price Starts: <span className="text-brand-orange font-sans font-bold text-base">PKR {service.startingPrice.toLocaleString()}</span>
+                          Price Starts: <span className="text-brand-orange font-sans font-bold text-base">AED {service.startingPrice.toLocaleString()}</span>
                         </div>
                       </div>
                     </div>
@@ -191,7 +191,7 @@ export default function ServicesView({ onNavigate, initialCategory = 'All' }: Se
                         Book This Repair
                       </button>
                       <a
-                        href={`https://wa.me/${CONTACT_INFO.whatsapp}?text=Hello%20Home%20Technical%20Services%2C%20I%20want%20to%20book%20the%20"${encodeURIComponent(service.title)}"%20repair.%20Starting%20price%20PKR%20${service.startingPrice}.`}
+                        href={`https://wa.me/${CONTACT_INFO.whatsapp}?text=Hello%20Home%20Technical%20Services%2C%20I%20want%20to%20book%20the%20"${encodeURIComponent(service.title)}"%20repair.%20Starting%20price%20AED%20${service.startingPrice}.`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-3 bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#25D366] rounded-xl transition-colors cursor-pointer border border-[#25D366]/20"

@@ -13,7 +13,7 @@ export default function HowItWorksView({ onNavigate }: HowItWorksViewProps) {
     {
       title: '1. Instant Booking',
       label: 'Book',
-      desc: 'Fill out our clean booking form online or tap our floating WhatsApp link. Specify your preferred time slots, repair type, and location details in seconds.',
+      desc: 'Fill out our clean booking form online or tap our floating WhatsApp link. Specify your preferred time slots, repair type, and Dubai community details in seconds.',
       icon: 'Calendar',
       color: 'border-blue-500 text-blue-500 bg-blue-500/10',
       actionLabel: 'Go to Booking Form',
@@ -49,7 +49,7 @@ export default function HowItWorksView({ onNavigate }: HowItWorksViewProps) {
     {
       title: '5. Signed Warranty',
       label: 'Warranty',
-      desc: 'Verify the fix with our technician. Pay digitally or via cash, and receive an instant electronic invoice. Your service is protected by our transparent warranty policy.',
+      desc: 'Verify the fix with our technician. Pay digitally or via cash/card, and receive an instant electronic invoice in AED. Your service is protected by our transparent warranty policy.',
       icon: 'ShieldCheck',
       color: 'border-rose-500 text-rose-500 bg-rose-500/10',
       actionLabel: 'View Emergency Support',
@@ -58,23 +58,29 @@ export default function HowItWorksView({ onNavigate }: HowItWorksViewProps) {
   ];
 
   return (
-    <div className="w-full bg-slate-50 py-16">
+    <div className="w-full bg-slate-50 py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-8 text-left">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-block px-3.5 py-1.5 bg-brand-orange/10 border border-brand-orange/20 rounded-md text-brand-orange text-xs font-bold tracking-widest uppercase mb-3 font-mono">
             How We Operate
           </div>
-          <h1 className="font-display text-4xl font-bold text-slate-900 tracking-tight mb-4">
+          <h1 className="font-display text-4xl font-bold text-slate-900 tracking-tight mb-4 animate-fade-in">
             A Clean, Seamless, Five-Step Process
           </h1>
           <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-            We took the stress out of home maintenance. From the moment you log a repair till we hand over the warranty card, our workflow is designed to be completely modern, visual, and highly accountable.
+            We took the stress out of home maintenance in the UAE. From the moment you log a repair till we hand over the warranty card, our workflow is designed to be completely modern, visual, and highly accountable.
           </p>
         </div>
 
-        {/* 1. HORIZONTAL ANIMATED TIMELINE */}
-        <div className="relative mb-16 py-8">
+        {/* 1. HORIZONTAL ANIMATED TIMELINE WITH SCROLL REVEAL */}
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="relative mb-16 py-8"
+        >
           {/* Timeline background track line */}
           <div className="absolute top-[52px] left-8 right-8 h-1 bg-slate-200 rounded-full hidden md:block"></div>
           
@@ -128,10 +134,16 @@ export default function HowItWorksView({ onNavigate }: HowItWorksViewProps) {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
-        {/* 2. DETAILED STEP PRESENTATION BLOCK WITH SMOOTH TRANSITION */}
-        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-lg p-8 md:p-12 max-w-4xl mx-auto">
+        {/* 2. DETAILED STEP PRESENTATION BLOCK WITH SMOOTH TRANSITION AND SCROLL REVEAL */}
+        <motion.div 
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="bg-white rounded-3xl border border-slate-200/80 shadow-lg p-8 md:p-12 max-w-4xl mx-auto"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={activeStep}
@@ -179,10 +191,16 @@ export default function HowItWorksView({ onNavigate }: HowItWorksViewProps) {
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
 
-        {/* Process Guarantee Badges */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16 text-xs md:text-sm font-medium">
+        {/* Process Guarantee Badges with Scroll Stagger Reveal */}
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16 text-xs md:text-sm font-medium"
+        >
           <div className="p-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-3">
             <div className="p-2 bg-brand-orange/10 rounded-lg text-brand-orange">
               <LucideIcon name="ShieldCheck" className="w-5 h-5" />
@@ -210,7 +228,7 @@ export default function HowItWorksView({ onNavigate }: HowItWorksViewProps) {
               <p className="text-slate-500 text-xs mt-0.5">Vans carry vacuum equipment for cleanup.</p>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

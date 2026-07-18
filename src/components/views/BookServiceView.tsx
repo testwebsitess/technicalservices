@@ -48,7 +48,7 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
     'Underground Leak Tracing & Repair',
     'Water Pump Repair & Rewinding',
     'Generator Maintenance & Tuning',
-    'UPS Repair & Battery Testing',
+    'Inverter Repair & Battery Testing',
     'Refrigerator & Deep Freezer Fix',
     'Washing Machine Repair',
     'Other General Repair'
@@ -96,7 +96,7 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
       `*Phone:* ${formData.phone}\n` +
       `*Service Required:* ${formData.serviceType || 'General Repair'}\n` +
       `${techTag}` +
-      `*Area:* ${formData.area} (Karachi)\n` +
+      `*Area:* ${formData.area} (Dubai)\n` +
       `*Address:* ${formData.address}\n` +
       `*Preferred Slot:* ${formData.preferredDate} [${formData.preferredTime}]\n` +
       `*Notes/Fault details:* ${formData.notes || 'None'}\n\n` +
@@ -136,8 +136,8 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                     </div>
                     <div>
                       <h4 className="font-bold text-sm md:text-base">Rapid Response Active (30-Min Guarantee)</h4>
-                      <p className="text-slate-300 text-xs mt-0.5">
-                        A fully equipped emergency repair van will be dispatched to your location immediately. Pre-scheduling is skipped.
+                      <p className="text-slate-300 text-xs mt-0.5 font-sans">
+                        A fully equipped emergency repair van will be dispatched to your Dubai location immediately. Pre-scheduling is skipped.
                       </p>
                     </div>
                   </motion.div>
@@ -146,13 +146,13 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
 
               {/* Form Title */}
               <div className="mb-8 text-left">
-                <span className={`text-xs font-mono font-bold tracking-wider uppercase ${formData.isEmergency ? 'text-brand-orange' : 'text-brand-blue'}`}>
+                <span className={`text-xs font-mono font-bold tracking-wider uppercase ${formData.isEmergency ? 'text-brand-orange' : 'text-slate-900'}`}>
                   {formData.isEmergency ? '24/7 Priority Emergency Channel' : 'Routine Appointment Planner'}
                 </span>
                 <h1 className="font-display text-3xl font-bold tracking-tight mt-1">
                   Book Your Licensed Technician
                 </h1>
-                <p className={`text-xs md:text-sm mt-1 ${formData.isEmergency ? 'text-slate-400' : 'text-slate-500'}`}>
+                <p className={`text-xs md:text-sm mt-1 font-sans ${formData.isEmergency ? 'text-slate-400' : 'text-slate-500'}`}>
                   Fill in your address and desired repair. We will handle scheduling and present upfront costs before beginning.
                 </p>
               </div>
@@ -170,10 +170,10 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                       type="text"
                       name="name"
                       required
-                      placeholder="e.g. Muhammad Ali"
+                      placeholder="e.g. Al-Mansoori"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue transition-colors ${
+                      className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange transition-colors ${
                         formData.isEmergency 
                           ? 'bg-slate-800 border-slate-700 text-white placeholder-slate-500' 
                           : 'bg-slate-50 border-slate-200 text-slate-800'
@@ -189,10 +189,10 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                       type="tel"
                       name="phone"
                       required
-                      placeholder="e.g. 03001234567"
+                      placeholder="e.g. +971 50 123 4567"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue transition-colors ${
+                      className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange transition-colors ${
                         formData.isEmergency 
                           ? 'bg-slate-800 border-slate-700 text-white placeholder-slate-500' 
                           : 'bg-slate-50 border-slate-200 text-slate-800'
@@ -212,7 +212,7 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                       required
                       value={formData.serviceType}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue transition-colors ${
+                      className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange transition-colors ${
                         formData.isEmergency 
                           ? 'bg-slate-800 border-slate-700 text-white' 
                           : 'bg-slate-50 border-slate-200 text-slate-800'
@@ -227,20 +227,20 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
 
                   <div>
                     <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${formData.isEmergency ? 'text-slate-300' : 'text-slate-700'}`}>
-                      Service Area *
+                      Service Area / Community *
                     </label>
                     <select
                       name="area"
                       required
                       value={formData.area}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue transition-colors ${
+                      className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange transition-colors ${
                         formData.isEmergency 
                           ? 'bg-slate-800 border-slate-700 text-white' 
                           : 'bg-slate-50 border-slate-200 text-slate-800'
                       }`}
                     >
-                      <option value="">Select Karachi Sector...</option>
+                      <option value="">Select Dubai Community...</option>
                       {COVERAGE_AREAS.areas.map((ar, i) => (
                         <option key={i} value={ar}>{ar}</option>
                       ))}
@@ -251,16 +251,16 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                 {/* 3. Address Detail */}
                 <div>
                   <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${formData.isEmergency ? 'text-slate-300' : 'text-slate-700'}`}>
-                    House No, Street, Sector Address *
+                    Villa / Apt No, Street, Community Address *
                   </label>
                   <input
                     type="text"
                     name="address"
                     required
-                    placeholder="e.g. House 45-B, Street 12, Phase 5, DHA"
+                    placeholder="e.g. Villa 14, Al Barsha 1, near Mall of the Emirates"
                     value={formData.address}
                     onChange={handleInputChange}
-                    className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue transition-colors ${
+                    className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange transition-colors ${
                       formData.isEmergency 
                         ? 'bg-slate-800 border-slate-700 text-white placeholder-slate-500' 
                         : 'bg-slate-50 border-slate-200 text-slate-800'
@@ -281,7 +281,7 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                         required={!formData.isEmergency}
                         value={formData.preferredDate}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue transition-colors"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange transition-colors"
                       />
                     </div>
 
@@ -294,11 +294,11 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                         required={!formData.isEmergency}
                         value={formData.preferredTime}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue transition-colors"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange transition-colors"
                       >
                         <option value="">Choose Timing Slot...</option>
                         {timeSlots.map((ts, i) => (
-                          <option key={i} value={ts}>{ts}</option>
+                           <option key={i} value={ts}>{ts}</option>
                         ))}
                       </select>
                     </div>
@@ -310,7 +310,7 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                   <div className={`p-4 rounded-xl flex items-center justify-between text-xs font-medium border ${
                     formData.isEmergency 
                       ? 'bg-slate-800/80 border-slate-700 text-slate-300' 
-                      : 'bg-blue-50 border-blue-100 text-brand-blue'
+                      : 'bg-orange-50 border-orange-100 text-brand-orange'
                   }`}>
                     <div className="flex items-center gap-2">
                       <LucideIcon name="Users" className="w-4 h-4" />
@@ -319,7 +319,7 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                     <button 
                       type="button" 
                       onClick={() => setRequestedTech(null)}
-                      className="text-slate-400 hover:text-red-500 font-bold"
+                      className="text-slate-400 hover:text-red-500 font-bold cursor-pointer"
                     >
                       Clear Request
                     </button>
@@ -329,7 +329,7 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                 {/* 6. Fault details / Notes */}
                 <div>
                   <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${formData.isEmergency ? 'text-slate-300' : 'text-slate-700'}`}>
-                    Describe the issue (e.g. AC making noise, pipe leakage in kitchen)
+                    Describe the issue (e.g. AC making noise, booster pump leaking in yard)
                   </label>
                   <textarea
                     name="notes"
@@ -337,7 +337,7 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                     placeholder="Describe specific fault details to help our technician select correct replacement spares."
                     value={formData.notes}
                     onChange={handleInputChange}
-                    className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue transition-colors ${
+                    className={`w-full px-4 py-3 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange transition-colors ${
                       formData.isEmergency 
                         ? 'bg-slate-800 border-slate-700 text-white placeholder-slate-500' 
                         : 'bg-slate-50 border-slate-200 text-slate-800'
@@ -363,8 +363,8 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                     <label htmlFor="isEmergency" className="font-bold text-xs md:text-sm text-brand-orange uppercase cursor-pointer tracking-wide block">
                       Mark this as an URGENT 24/7 EMERGENCY?
                     </label>
-                    <p className={`text-xs mt-0.5 leading-relaxed ${formData.isEmergency ? 'text-slate-300' : 'text-slate-500'}`}>
-                      Select if you have a dangerous short circuit, burst pipe, burning wiring, or AC total failure during severe heat. Active 30-min response dispatch. Additional PKR 1,000 callout fee applies.
+                    <p className={`text-xs mt-0.5 leading-relaxed font-sans ${formData.isEmergency ? 'text-slate-300' : 'text-slate-500'}`}>
+                      Select if you have a dangerous short circuit, burst pipe, burning wiring, or AC total failure during severe heat. Active 30-min response dispatch. Additional AED 100 emergency callout fee applies.
                     </p>
                   </div>
                 </div>
@@ -374,17 +374,17 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                   <button
                     type="submit"
                     disabled={submitting}
-                    className={`w-full py-4 text-white font-bold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2.5 cursor-pointer text-sm md:text-base ${
+                    className={`w-full py-4 text-slate-950 font-bold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2.5 cursor-pointer text-sm md:text-base ${
                       formData.isEmergency 
                         ? 'bg-brand-orange hover:bg-brand-orange-hover shadow-brand-orange/20' 
-                        : 'bg-brand-blue hover:bg-brand-blue-hover shadow-brand-blue/20'
+                        : 'bg-brand-orange hover:bg-brand-orange-hover shadow-brand-orange/20'
                     }`}
                   >
                     {submitting ? (
                       <span>Syncing with dispatch...</span>
                     ) : (
                       <>
-                        <LucideIcon name={formData.isEmergency ? 'AlertTriangle' : 'Calendar'} className="w-5 h-5" />
+                        <LucideIcon name={formData.isEmergency ? 'AlertTriangle' : 'Calendar'} className="w-5 h-5 text-slate-950" />
                         <span>{formData.isEmergency ? 'Initiate Emergency Dispatch' : 'Confirm Routine Booking'}</span>
                       </>
                     )}
@@ -411,7 +411,7 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                 <h2 className="font-display text-3xl font-bold text-slate-900 tracking-tight">
                   Your Technician Request is Vetted!
                 </h2>
-                <p className="text-slate-600 text-sm max-w-xl mx-auto">
+                <p className="text-slate-600 text-sm max-w-xl mx-auto font-sans">
                   We have registered your details in our system. To bypass delay, trigger immediate dispatch sync by clicking the WhatsApp dispatch link below.
                 </p>
               </div>
@@ -430,7 +430,7 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   <span className="text-slate-400 font-bold uppercase text-[10px]">Repair:</span>
-                  <span className="col-span-2 font-bold text-brand-blue">{formData.serviceType || 'General Service'}</span>
+                  <span className="col-span-2 font-bold text-brand-orange">{formData.serviceType || 'General Service'}</span>
                 </div>
                 {requestedTech && (
                   <div className="grid grid-cols-3 gap-2">
@@ -450,9 +450,9 @@ export default function BookServiceView({ initialParams }: BookServiceViewProps)
                   <span className="text-slate-400 font-bold uppercase text-[10px]">Priority:</span>
                   <span className="col-span-2">
                     <span className={`px-2 py-0.5 rounded font-bold uppercase text-[10px] ${
-                      formData.isEmergency ? 'bg-red-500/10 text-red-500 border border-red-500/20' : 'bg-blue-50 text-brand-blue'
+                      formData.isEmergency ? 'bg-red-500/10 text-red-500 border border-red-500/20' : 'bg-slate-900 text-white'
                     }`}>
-                      {formData.isEmergency ? 'Emergency Dispatch' : 'Standard Schedule'}
+                      {formData.isEmergency ? 'Emergency Dispatch (AED 100 fee)' : 'Standard Schedule'}
                     </span>
                   </span>
                 </div>

@@ -5,6 +5,7 @@ interface TiltCardProps {
   className?: string;
   maxTilt?: number; // Maximum tilt angle in degrees
   perspective?: number; // Perspective distance in pixels
+  key?: React.Key;
 }
 
 export default function TiltCard({

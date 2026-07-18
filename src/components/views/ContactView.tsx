@@ -33,12 +33,12 @@ export default function ContactView() {
   };
 
   return (
-    <div className="w-full bg-slate-50 py-16">
+    <div className="w-full bg-slate-50 py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-8 text-left">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-block px-3 py-1 bg-brand-blue/10 border border-brand-blue/20 rounded-full text-brand-blue text-xs font-semibold tracking-wider uppercase mb-3 font-mono">
+          <div className="inline-block px-3.5 py-1.5 bg-brand-orange/10 border border-brand-orange/20 rounded-md text-brand-orange text-xs font-bold tracking-widest uppercase mb-3 font-mono">
             Get In Touch
           </div>
           <h1 className="font-display text-4xl font-bold text-slate-900 tracking-tight mb-4">
@@ -53,22 +53,28 @@ export default function ContactView() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
           
           {/* Left Column: Direct Contact Stats & Coverage Areas */}
-          <div className="lg:col-span-5 space-y-8">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 space-y-8"
+          >
             
             {/* Contact details card */}
-            <div className="bg-slate-900 text-white rounded-3xl p-8 border border-slate-800 shadow-xl space-y-6">
-              <h3 className="font-display text-xl font-bold text-white border-b border-slate-800 pb-4">
+            <div className="bg-slate-950 text-white rounded-3xl p-8 border border-slate-900 shadow-xl space-y-6">
+              <h3 className="font-display text-xl font-bold text-white border-b border-slate-900 pb-4">
                 Dispatch Helpdesk
               </h3>
               
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
-                  <div className="p-2 bg-brand-blue/20 rounded-lg text-brand-blue shrink-0">
+                  <div className="p-2 bg-brand-orange/15 rounded-lg text-brand-orange shrink-0">
                     <LucideIcon name="Phone" className="w-5 h-5" />
                   </div>
                   <div>
                     <h5 className="text-xs font-bold text-slate-400 font-mono uppercase tracking-wider">Call Hotline</h5>
-                    <a href={`tel:${CONTACT_INFO.phone}`} className="text-white hover:text-brand-blue font-bold text-sm md:text-base transition-colors">
+                    <a href={`tel:${CONTACT_INFO.phone}`} className="text-white hover:text-brand-orange font-bold text-sm md:text-base transition-colors">
                       {CONTACT_INFO.phone}
                     </a>
                   </div>
@@ -81,7 +87,7 @@ export default function ContactView() {
                   <div>
                     <h5 className="text-xs font-bold text-slate-400 font-mono uppercase tracking-wider">WhatsApp Dispatch</h5>
                     <a 
-                      href={`https://wa.me/${CONTACT_INFO.whatsapp}?text=Hi%20Home%20Technical%20Services%2C%20I%20have%20an%20inquiry.`} 
+                      href={`https://wa.me/${CONTACT_INFO.whatsapp}?text=Hi%20PAKTECH%2C%20I%20have%20an%20inquiry.`} 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="text-[#25D366] hover:underline font-bold text-sm md:text-base"
@@ -104,7 +110,7 @@ export default function ContactView() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="p-2 bg-indigo-500/20 rounded-lg text-indigo-400 shrink-0">
+                  <div className="p-2 bg-slate-900 rounded-lg text-slate-400 shrink-0">
                     <LucideIcon name="Clock" className="w-5 h-5" />
                   </div>
                   <div>
@@ -116,7 +122,7 @@ export default function ContactView() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="p-2 bg-slate-800 rounded-lg text-slate-400 shrink-0">
+                  <div className="p-2 bg-slate-900 rounded-lg text-slate-400 shrink-0">
                     <LucideIcon name="MapPin" className="w-5 h-5" />
                   </div>
                   <div>
@@ -132,12 +138,12 @@ export default function ContactView() {
             {/* Coverage sectors list */}
             <div className="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-md">
               <div className="flex items-center gap-3 border-b border-slate-100 pb-4 mb-4">
-                <LucideIcon name="Building" className="w-6 h-6 text-brand-blue" />
+                <LucideIcon name="Building" className="w-6 h-6 text-brand-orange" />
                 <h4 className="font-display text-lg font-bold text-slate-900">
-                  Active Coverage Sectors
+                  Active Coverage Communities
                 </h4>
               </div>
-              <p className="text-slate-500 text-xs md:text-sm leading-relaxed mb-6">
+              <p className="text-slate-500 text-xs md:text-sm leading-relaxed mb-6 font-sans">
                 We strictly serve the following areas in <span className="font-bold text-slate-800">{COVERAGE_AREAS.city}</span>, ensuring our emergency patrol vans are always under the 30-minute travel threshold:
               </p>
               
@@ -153,10 +159,16 @@ export default function ContactView() {
               </div>
             </div>
 
-          </div>
+          </motion.div>
 
           {/* Right Column: Inquiry Form Card */}
-          <div className="lg:col-span-7">
+          <motion.div 
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-7"
+          >
             <AnimatePresence mode="wait">
               {!submitted ? (
                 <motion.div
@@ -182,10 +194,10 @@ export default function ContactView() {
                         type="text"
                         name="name"
                         required
-                        placeholder="e.g. Asif Raza"
+                        placeholder="e.g. Hamdan Al-Maktoum"
                         value={formData.name}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition-colors"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition-colors"
                       />
                     </div>
 
@@ -197,10 +209,10 @@ export default function ContactView() {
                         type="tel"
                         name="phone"
                         required
-                        placeholder="e.g. 03331234567"
+                        placeholder="e.g. +971 50 123 4567"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition-colors"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition-colors"
                       />
                     </div>
 
@@ -212,7 +224,7 @@ export default function ContactView() {
                         name="subject"
                         value={formData.subject}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition-colors"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition-colors"
                       >
                         <option value="General">General Inquiry / Pricing Question</option>
                         <option value="Corporate">Commercial / Corporate Maintenance Contract</option>
@@ -232,7 +244,7 @@ export default function ContactView() {
                         placeholder="Write details about your equipment requirements or questions here."
                         value={formData.message}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition-colors"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition-colors animate-none"
                       />
                     </div>
 
@@ -241,7 +253,7 @@ export default function ContactView() {
                       disabled={loading}
                       className="w-full py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-lg transition-all text-sm md:text-base flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      {loading ? 'Submitting your message...' : 'Submit inquiry'}
+                      {loading ? 'Submitting your message...' : 'Submit Inquiry'}
                     </button>
                   </form>
                 </motion.div>
@@ -260,7 +272,7 @@ export default function ContactView() {
                     <h3 className="font-display text-2xl font-bold text-slate-900 tracking-tight">
                       Message Sent Successfully!
                     </h3>
-                    <p className="text-slate-600 text-sm max-w-sm mx-auto">
+                    <p className="text-slate-600 text-sm max-w-sm mx-auto font-sans">
                       Thank you for contacting us. A client support specialist will review your inquiry and follow up with you shortly.
                     </p>
                   </div>
@@ -273,7 +285,7 @@ export default function ContactView() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </motion.div>
 
         </div>
 
@@ -282,7 +294,7 @@ export default function ContactView() {
           <div className="p-4 border-b border-slate-100 text-left">
             <h4 className="font-display font-bold text-slate-900 flex items-center gap-2">
               <LucideIcon name="MapPin" className="text-brand-orange w-5 h-5" />
-              Main Khayaban-e-Shahbaz Base Map Coverage Area
+              Sheikh Zayed Road Dispatch Base Map Coverage Area
             </h4>
           </div>
           <div className="h-[350px] md:h-[450px] w-full rounded-2xl overflow-hidden">
@@ -294,7 +306,7 @@ export default function ContactView() {
               allowFullScreen={true}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Home Technical Services Office Location, DHA Phase 6 Karachi"
+              title="PAKTECH Dispatch Hub Location, Sheikh Zayed Road, Dubai"
             ></iframe>
           </div>
         </section>

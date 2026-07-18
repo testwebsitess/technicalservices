@@ -44,7 +44,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 
             24/7 Emergency Dispatch Available
           </span>
-          <span className="text-slate-400">Service Areas: DHA, Clifton, Gulshan, North Nazimabad, PECHS</span>
+          <span className="text-slate-400">Service Areas: Dubai Marina, Palm Jumeirah, Jumeirah, Downtown, Al Barsha, JLT</span>
         </div>
         <div className="flex gap-6">
           <button onClick={() => handleNavClick('HowItWorks')} className="hover:text-brand-orange uppercase tracking-wider text-[10px] font-bold transition-colors cursor-pointer">
@@ -77,10 +77,10 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
             </div>
             <div>
               <span className="font-display text-lg md:text-xl font-black text-slate-900 tracking-tight block leading-none">
-                PAKTECH<span className="text-brand-orange font-light italic">PK</span>
+                PAKTECH<span className="text-brand-orange font-light italic">AE</span>
               </span>
               <span className="text-[9px] text-slate-500 font-mono tracking-wider uppercase block mt-0.5 font-bold">
-                Premium Home Repairs
+                Municipality Approved Repairs
               </span>
             </div>
           </div>

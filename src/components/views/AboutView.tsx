@@ -1,17 +1,18 @@
 import { motion } from 'motion/react';
 import LucideIcon from '../LucideIcon';
+import TiltCard from '../TiltCard';
 
 export default function AboutView() {
   const values = [
     {
       title: 'Pristine Standard of Care',
-      desc: 'We treat your home and equipment with utmost care. Our technicians wear clean shoe covers, clean up completely post-repair, and respect your family space.',
+      desc: 'We treat your luxury home and equipment with utmost care. Our technicians wear clean shoe covers, clean up completely post-repair, and respect your family space.',
       icon: 'ShieldCheck',
-      color: 'text-brand-blue bg-brand-blue/5'
+      color: 'text-slate-900 bg-slate-100'
     },
     {
       title: 'Certified Technical Talent',
-      desc: 'We do not hire raw apprentices. Every technician holds recognized diplomas (DAE/Vocational Certification) and completes monthly technical training updates.',
+      desc: 'We do not hire raw apprentices. Every technician holds recognized diplomas (Vocational Certification) and completes monthly technical training updates for modern HVAC and smart homes.',
       icon: 'Award',
       color: 'text-brand-orange bg-brand-orange/5'
     },
@@ -23,18 +24,18 @@ export default function AboutView() {
     },
     {
       title: 'Unyielding Response Speed',
-      desc: 'We know how frustrating it is to wait hours for a service person. We guarantee arrival within your chosen booking window, backed by instant dispatch systems.',
+      desc: 'We know how frustrating it is to wait hours under the Dubai heat. We guarantee arrival within your chosen booking window, backed by instant dispatch systems.',
       icon: 'Clock',
       color: 'text-rose-500 bg-rose-500/5'
     }
   ];
 
   const certifications = [
-    'Sindh Electrical Licensing Board Member',
-    'Certified Daikin & Haier Inverter Technicians',
-    'City & Guilds Plumbing Standards Compliance',
-    'NED DAE Electronics & HVAC Trained Leaders',
-    'OSHA Safe Site Operations Certification'
+    'DEWA Approved & Licensed Electrical Operators',
+    'Certified Daikin & O-General Inverter Technicians',
+    'Dubai Municipality (DM) Safe Refrigerant Handling Licensed',
+    'UAE Approved Technical HVAC Engineering Leaders',
+    'OSHA & UAE Safe Site Operations Certified'
   ];
 
   const containerVariants = {
@@ -53,18 +54,18 @@ export default function AboutView() {
   };
 
   return (
-    <div className="w-full bg-slate-50 py-16">
+    <div className="w-full bg-slate-50 py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         {/* About Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-block px-3 py-1 bg-brand-blue/10 border border-brand-blue/20 rounded-full text-brand-blue text-xs font-semibold tracking-wider uppercase mb-3">
+          <div className="inline-block px-3.5 py-1.5 bg-brand-orange/10 border border-brand-orange/20 rounded-md text-brand-orange text-xs font-bold tracking-widest uppercase mb-3 font-mono">
             Who We Are
           </div>
           <h1 className="font-display text-4xl font-bold text-slate-900 tracking-tight mb-4">
-            Setting the Professional Standard for Home Technical Services in Pakistan
+            Setting the Professional Standard for Home Technical Services in the UAE
           </h1>
-          <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-            Home Technical Services was founded to address the persistent trust, scheduling, and quality gaps in Pakistan’s home repair industry. Based in Karachi, we are a premium service group utilizing certified engineers and strict quality guidelines.
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed font-sans">
+            PAKTECH was founded to address the persistent trust, scheduling, and quality gaps in Dubai’s home repair industry. Based in Dubai, we are a premium service group utilizing certified engineers and strict safety guidelines.
           </p>
         </div>
 
@@ -80,11 +81,11 @@ export default function AboutView() {
             <h2 className="font-display text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
               Our Journey: From Local Help to a High-Trust Engineering Group
             </h2>
-            <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-              For years, calling a technician in Pakistan meant scrolling through directories, negotiating prices with unverified contractors, and hoping the work lasted more than a week. There was no accountability, no upfront pricing, and no assurance of safety.
+            <p className="text-slate-600 text-sm md:text-base leading-relaxed font-sans">
+              For years, calling a technician in Dubai meant scrolling through directories, negotiating prices with unverified freelance contractors, and hoping the work lasted more than a week. There was no accountability, no upfront pricing, and no assurance of safety.
             </p>
-            <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-              We changed that by creating a centralized technical hub. We recruited certified engineers with years of industrial service, built transparent pricing tables, and established rigorous warranty policies. Today, we service thousands of homes and corporate offices across Karachi’s prime defense, clifton, and residential centers with a 98% satisfaction score.
+            <p className="text-slate-600 text-sm md:text-base leading-relaxed font-sans">
+              We changed that by creating a centralized technical hub. We recruited certified engineers with years of industrial service, built transparent pricing tables, and established rigorous warranty policies. Today, we service thousands of luxury villas and high-rise apartments across Dubai Marina, Downtown, Palm Jumeirah, Jumeirah, and Al Barsha with a 98% satisfaction score.
             </p>
             <div className="p-4 bg-white rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-4">
               <div className="p-3 bg-brand-orange/10 text-brand-orange rounded-xl shrink-0">
@@ -92,7 +93,7 @@ export default function AboutView() {
               </div>
               <div>
                 <h4 className="font-bold text-slate-800 text-sm md:text-base">Fully Protected & Warranted Works</h4>
-                <p className="text-slate-500 text-xs md:text-sm">Every single wire joint, piping clamp, and appliance weld is backed by a rock-solid written warranty.</p>
+                <p className="text-slate-500 text-xs md:text-sm font-sans">Every single wire joint, piping clamp, and AC weld is backed by a rock-solid written warranty.</p>
               </div>
             </div>
           </motion.div>
@@ -104,10 +105,10 @@ export default function AboutView() {
             transition={{ duration: 0.6 }}
             className="relative"
           >
-            <div className="absolute -inset-2 bg-gradient-to-br from-brand-blue to-brand-orange opacity-15 rounded-3xl blur-xl"></div>
+            <div className="absolute -inset-2 bg-gradient-to-br from-slate-900 to-brand-orange opacity-15 rounded-3xl blur-xl"></div>
             <img
               src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80&w=800"
-              alt="Technicians checking equipment"
+              alt="Technicians checking equipment in Dubai"
               className="rounded-2xl w-full object-cover h-[350px] shadow-lg relative z-10 border border-slate-200"
               referrerPolicy="no-referrer"
             />
@@ -132,31 +133,39 @@ export default function AboutView() {
               <motion.div
                 key={idx}
                 variants={itemVariants}
-                className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex gap-4 text-left"
+                className="h-full"
               >
-                <div className={`p-3 rounded-xl shrink-0 h-12 w-12 flex items-center justify-center ${val.color}`}>
-                  <LucideIcon name={val.icon} className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-slate-900 mb-2">{val.title}</h3>
-                  <p className="text-slate-600 text-xs md:text-sm leading-relaxed">{val.desc}</p>
-                </div>
+                <TiltCard className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex gap-4 text-left h-full">
+                  <div className={`p-3 rounded-xl shrink-0 h-12 w-12 flex items-center justify-center ${val.color}`}>
+                    <LucideIcon name={val.icon} className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-slate-900 mb-2">{val.title}</h3>
+                    <p className="text-slate-600 text-xs md:text-sm leading-relaxed font-sans">{val.desc}</p>
+                  </div>
+                </TiltCard>
               </motion.div>
             ))}
           </motion.div>
         </div>
 
         {/* Certifications and Licensing */}
-        <section className="bg-slate-900 rounded-3xl p-8 md:p-12 text-white border border-slate-800 relative overflow-hidden text-left">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-brand-blue/10 rounded-full blur-3xl pointer-events-none"></div>
+        <motion.section 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="bg-slate-950 rounded-3xl p-8 md:p-12 text-white border border-slate-900 relative overflow-hidden text-left"
+        >
+          <div className="absolute top-0 right-0 w-80 h-80 bg-brand-orange/5 rounded-full blur-3xl pointer-events-none"></div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
               <span className="text-brand-orange text-xs font-semibold uppercase tracking-wider font-mono mb-2 block">Safety & Regulation Compliance</span>
               <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight mb-4">
                 Fully Licensed, Standardized & Regulated
               </h3>
-              <p className="text-slate-300 text-xs md:text-sm leading-relaxed mb-6">
-                Electricity, high gas pressures, and water booster pumps require strict compliance. We do not skip safety steps. Our procedures and equipment adhere to absolute industrial standards to protect your home’s wiring, structure, and loved ones.
+              <p className="text-slate-300 text-xs md:text-sm leading-relaxed mb-6 font-sans">
+                Electricity, extreme AC pressure, and high-pressure water systems require strict compliance. We do not skip safety steps. Our procedures and equipment adhere to absolute Dubai Municipality and DEWA standards to protect your home’s wiring, structure, and loved ones.
               </p>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -165,26 +174,26 @@ export default function AboutView() {
                     <div className="p-1 bg-brand-orange/20 rounded text-brand-orange shrink-0">
                       <LucideIcon name="Check" className="w-4 h-4" />
                     </div>
-                    <span className="text-xs md:text-sm text-slate-200 font-medium">{cert}</span>
+                    <span className="text-xs md:text-sm text-slate-200 font-medium font-sans">{cert}</span>
                   </div>
                 ))}
               </div>
             </div>
             
-            <div className="lg:col-span-5 bg-slate-850/60 backdrop-blur-md rounded-2xl p-6 border border-slate-700/50 flex flex-col items-center justify-center text-center space-y-4">
-              <div className="p-4 bg-brand-blue/10 rounded-full text-brand-blue">
+            <div className="lg:col-span-5 bg-slate-900/60 backdrop-blur-md rounded-2xl p-6 border border-slate-800 flex flex-col items-center justify-center text-center space-y-4">
+              <div className="p-4 bg-brand-orange/10 rounded-full text-brand-orange">
                 <LucideIcon name="ShieldCheck" className="w-12 h-12" />
               </div>
               <h4 className="font-display text-lg font-bold text-white">Trust & Quality Shield</h4>
-              <p className="text-slate-400 text-xs leading-relaxed max-w-xs">
+              <p className="text-slate-400 text-xs leading-relaxed max-w-xs font-sans">
                 All electrical diagnostics, plumbing leak tracing, and AC works carry standard insurance and satisfaction guarantee covers.
               </p>
               <div className="font-mono text-[10px] text-slate-500 tracking-widest uppercase">
-                HTS-Standardized Shield
+                PAKTECH-Approved Shield
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

@@ -8,30 +8,36 @@ interface TechniciansViewProps {
 
 export default function TechniciansView({ onNavigate }: TechniciansViewProps) {
   return (
-    <div className="w-full bg-slate-50 py-16">
+    <div className="w-full bg-slate-50 py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-8 text-left">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-block px-3 py-1 bg-brand-blue/10 border border-brand-blue/20 rounded-full text-brand-blue text-xs font-semibold tracking-wider uppercase mb-3 font-mono">
+          <div className="inline-block px-3.5 py-1.5 bg-brand-orange/10 border border-brand-orange/20 rounded-md text-brand-orange text-xs font-bold tracking-widest uppercase mb-3 font-mono">
             Meet the Masters
           </div>
           <h1 className="font-display text-4xl font-bold text-slate-900 tracking-tight mb-4">
             Certified Engineers, Not Random Contractors
           </h1>
           <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-            Every technician wearing our uniform is a vetted professional. They undergo strict background screens, hold official engineering diplomas, and are trained extensively in customer courtesy.
+            Every technician wearing our uniform is a vetted professional in the UAE. They undergo strict background screens, hold official engineering diplomas, and are trained extensively in customer courtesy.
           </p>
         </div>
 
-        {/* 3D Flip Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* 3D Flip Cards Grid with Scroll Reveal */}
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.6 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+        >
           {TECHNICIANS_DATA.map((tech) => (
             <div 
               key={tech.id} 
               className="group h-[450px] w-full [perspective:1000px] select-none"
             >
               {/* Outer card wrapper that preserves 3D and rotates on hover */}
-              <div className="relative h-full w-full rounded-2xl shadow-md transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+              <div className="relative h-full w-full rounded-2xl shadow-md transition-all duration-750 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
                 
                 {/* FRONT FACE */}
                 <div className="absolute inset-0 h-full w-full rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between [backface-visibility:hidden]">
@@ -52,7 +58,7 @@ export default function TechniciansView({ onNavigate }: TechniciansViewProps) {
 
                     <div className="text-left">
                       <h3 className="font-display text-xl font-bold text-slate-900">{tech.name}</h3>
-                      <p className="text-brand-blue text-xs md:text-sm font-semibold tracking-wide uppercase font-mono mt-0.5">
+                      <p className="text-brand-orange text-xs md:text-sm font-semibold tracking-wide uppercase font-mono mt-0.5">
                         {tech.specialty}
                       </p>
                     </div>
@@ -63,14 +69,14 @@ export default function TechniciansView({ onNavigate }: TechniciansViewProps) {
                       <LucideIcon name="Briefcase" className="w-4 h-4 text-slate-400" />
                       <span>{tech.experienceYears} Years Exp.</span>
                     </div>
-                    <span className="text-brand-orange font-bold text-[10px] tracking-wider uppercase font-mono group-hover:text-brand-blue transition-colors">
+                    <span className="text-brand-orange font-bold text-[10px] tracking-wider uppercase font-mono group-hover:text-brand-orange/80 transition-colors">
                       Hover to view Bio &rarr;
                     </span>
                   </div>
                 </div>
 
                 {/* BACK FACE (Rotated 180 degrees) */}
-                <div className="absolute inset-0 h-full w-full rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between [backface-visibility:hidden] [transform:rotateY(180deg)] border border-slate-800 text-left">
+                <div className="absolute inset-0 h-full w-full rounded-2xl bg-slate-950 text-white p-6 flex flex-col justify-between [backface-visibility:hidden] [transform:rotateY(180deg)] border border-slate-900 text-left">
                   <div className="space-y-4">
                     <div>
                       <h4 className="font-display text-lg font-bold text-white">{tech.name}</h4>
@@ -101,7 +107,7 @@ export default function TechniciansView({ onNavigate }: TechniciansViewProps) {
                   <div className="pt-4 border-t border-slate-800">
                     <button
                       onClick={() => onNavigate('Book', { requestedTechnician: tech.name })}
-                      className="w-full py-2.5 bg-brand-blue hover:bg-brand-blue-hover text-white text-xs font-bold rounded-xl transition-colors cursor-pointer text-center"
+                      className="w-full py-2.5 bg-brand-orange hover:bg-brand-orange-hover text-slate-950 text-xs font-bold rounded-xl transition-colors cursor-pointer text-center"
                     >
                       Request {tech.name.split(' ')[1]}
                     </button>
@@ -111,10 +117,16 @@ export default function TechniciansView({ onNavigate }: TechniciansViewProps) {
               </div>
             </div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* Quality Commitment Panel */}
-        <div className="mt-20 bg-slate-900 border border-slate-800 rounded-2xl p-8 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-white">
+        {/* Quality Commitment Panel with Scroll Reveal */}
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-20 bg-slate-950 border border-slate-900 rounded-2xl p-8 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-white"
+        >
           <div className="space-y-2">
             <h3 className="font-display text-lg font-bold">Uncompromising Code of Conduct</h3>
             <p className="text-slate-400 text-xs md:text-sm max-w-xl">
@@ -123,11 +135,11 @@ export default function TechniciansView({ onNavigate }: TechniciansViewProps) {
           </div>
           <button
             onClick={() => onNavigate('About')}
-            className="px-6 py-3 bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-xs font-bold rounded-xl shrink-0 transition-colors cursor-pointer"
+            className="px-6 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold rounded-xl shrink-0 transition-colors cursor-pointer"
           >
             Learn About Vetting
           </button>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
