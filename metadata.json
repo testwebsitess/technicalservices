@@ -1,0 +1,6 @@
+{
+  "name": "Home Technical Services",
+  "description": "Premium home technical services in Pakistan, covering AC repair & installation, electrical work, plumbing, generator/UPS repair, and appliance maintenance with fast, certified technicians.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
